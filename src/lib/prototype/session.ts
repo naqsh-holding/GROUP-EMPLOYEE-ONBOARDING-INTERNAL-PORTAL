@@ -1,4 +1,3 @@
-import { cookies } from "next/headers";
 import {
   ONBOARDING_STEP_COUNT,
   PROTOTYPE_ONBOARDING_COOKIE,
@@ -6,8 +5,6 @@ import {
 } from "@/lib/prototype/constants";
 import { sampleGuides, samplePolicies } from "@/lib/prototype/data";
 import type { OnboardingProgress, PrototypeSession } from "@/types/portal";
-
-const COOKIE_MAX_AGE = 60 * 60 * 24 * 14;
 
 const LAST_SETUP_GUIDE_INDEX = sampleGuides.length - 1;
 const ACCEPT_POLICY_INDEX = samplePolicies.length;
@@ -95,50 +92,7 @@ export function serializeCookie(value: unknown) {
   return JSON.stringify(value);
 }
 
-export async function getPrototypeSession() {
-  const store = await cookies();
-  return parseSessionCookie(store.get(PROTOTYPE_SESSION_COOKIE)?.value);
-}
-
-export async function getOnboardingProgress() {
-  const store = await cookies();
-  return parseOnboardingCookie(store.get(PROTOTYPE_ONBOARDING_COOKIE)?.value);
-}
-
-export async function setPrototypeSession(session: PrototypeSession) {
-  const store = await cookies();
-  store.set(PROTOTYPE_SESSION_COOKIE, serializeCookie(session), {
-    httpOnly: true,
-    sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
-    path: "/",
-    maxAge: COOKIE_MAX_AGE,
-  });
-}
-
-export async function setOnboardingProgress(progress: OnboardingProgress) {
-  const store = await cookies();
-  store.set(PROTOTYPE_ONBOARDING_COOKIE, serializeCookie(progress), {
-    httpOnly: true,
-    sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
-    path: "/",
-    maxAge: COOKIE_MAX_AGE,
-  });
-}
-
-export async function clearPrototypeCookies() {
-  const store = await cookies();
-  store.delete(PROTOTYPE_SESSION_COOKIE);
-  store.delete(PROTOTYPE_ONBOARDING_COOKIE);
-}
-
-export function cookieOptions() {
-  return {
-    httpOnly: true,
-    sameSite: "lax" as const,
-    secure: process.env.NODE_ENV === "production",
-    path: "/",
-    maxAge: COOKIE_MAX_AGE,
-  };
-}
+export {
+  PROTOTYPE_ONBOARDING_COOKIE,
+  PROTOTYPE_SESSION_COOKIE,
+};

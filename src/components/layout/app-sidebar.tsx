@@ -18,8 +18,9 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { Logo } from "@/components/brand/logo";
 import { LanguageSwitcher } from "@/components/i18n/language-switcher";
 import { Button } from "@/components/ui/button";
-import { prototypeLogout } from "@/lib/prototype/actions";
+import { clearClientPrototype } from "@/lib/prototype/client-session";
 import { sampleEmployee } from "@/lib/prototype/data";
+import { useRouter } from "@/i18n/navigation";
 import { cn } from "cn";
 
 function subscribe() {
@@ -49,10 +50,16 @@ export function AppSidebar({
   const t = useTranslations(variant === "admin" ? "AdminNav" : "Nav");
   const common = useTranslations("Common");
   const pathname = usePathname();
+  const router = useRouter();
   const locale = useLocale();
   const mounted = useIsClient();
   const name =
     locale === "ar" ? sampleEmployee.fullNameAr : sampleEmployee.fullNameEn;
+
+  function handleSignOut() {
+    clearClientPrototype();
+    router.replace("/login");
+  }
 
   const adminItems = [
     { href: "/admin", key: "dashboard" },
@@ -152,11 +159,15 @@ export function AppSidebar({
               <Link href="/">{common("openPortal")}</Link>
             </Button>
           )}
-          <form action={prototypeLogout}>
-            <Button type="submit" variant="ghost" size="icon-sm" aria-label={common("signOut")}>
-              <LogOut className="size-4" />
-            </Button>
-          </form>
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon-sm"
+            aria-label={common("signOut")}
+            onClick={handleSignOut}
+          >
+            <LogOut className="size-4" />
+          </Button>
         </div>
       </div>
     </aside>

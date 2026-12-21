@@ -14,7 +14,7 @@ import {
   getPrototypeSession,
   setOnboardingProgress,
   setPrototypeSession,
-} from "@/lib/prototype/session";
+} from "@/lib/prototype/session-server";
 import {
   requiredPolicyIds,
   sampleGuides,

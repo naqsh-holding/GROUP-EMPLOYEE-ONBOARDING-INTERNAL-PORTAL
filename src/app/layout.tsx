@@ -4,8 +4,6 @@ import {
   IBM_Plex_Sans,
   IBM_Plex_Sans_Arabic,
 } from "next/font/google";
-import { getLocale } from "next-intl/server";
-import { localeDirection, routing, type AppLocale } from "@/i18n/routing";
 import "./globals.css";
 
 const ibmPlexSans = IBM_Plex_Sans({
@@ -31,26 +29,15 @@ export const metadata: Metadata = {
   description: "Employee onboarding and internal knowledge portal.",
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  let locale: AppLocale = routing.defaultLocale;
-
-  try {
-    const detected = await getLocale();
-    if (detected === "ar" || detected === "en") {
-      locale = detected;
-    }
-  } catch {
-    locale = routing.defaultLocale;
-  }
-
   return (
     <html
-      lang={locale}
-      dir={localeDirection(locale)}
+      lang="en"
+      suppressHydrationWarning
       className={`${ibmPlexSans.variable} ${ibmPlexSansArabic.variable} ${ibmPlexMono.variable} dark h-full`}
     >
       <body className="min-h-full bg-background font-sans text-foreground">

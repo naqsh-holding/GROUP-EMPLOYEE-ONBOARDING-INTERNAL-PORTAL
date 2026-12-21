@@ -1,16 +1,19 @@
-import { Suspense } from "react";
 import { getLocale, getTranslations, setRequestLocale } from "next-intl/server";
 import { PageHeader } from "@/components/layout/page-header";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { getOnboardingProgress } from "@/lib/prototype/session";
 import { samplePolicies } from "@/lib/prototype/data";
 import { Reveal } from "@/components/motion/reveal";
 
-async function JourneyContent() {
+export default async function JourneyPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  setRequestLocale(locale);
   const t = await getTranslations("Journey");
   const onboarding = await getTranslations("Onboarding");
-  const progress = await getOnboardingProgress();
   const isArabic = (await getLocale()) === "ar";
 
   return (
@@ -23,13 +26,7 @@ async function JourneyContent() {
           </CardHeader>
           <CardContent className="space-y-4">
             <Badge variant="outline">
-              {progress.completed
-                ? isArabic
-                  ? "مكتمل"
-                  : "Completed"
-                : isArabic
-                  ? "غير مكتمل"
-                  : "Incomplete"}
+              {isArabic ? "مكتمل" : "Completed"}
             </Badge>
             <div className="space-y-2">
               {samplePolicies.map((policy) => (
@@ -39,9 +36,7 @@ async function JourneyContent() {
                 >
                   <span>{isArabic ? policy.titleAr : policy.titleEn}</span>
                   <span className="text-xs text-muted-foreground">
-                    {progress.acknowledgedPolicyIds.includes(policy.id)
-                      ? onboarding("acknowledged")
-                      : onboarding("acknowledge")}
+                    {onboarding("acknowledged")}
                   </span>
                 </div>
               ))}
@@ -50,20 +45,5 @@ async function JourneyContent() {
         </Card>
       </Reveal>
     </div>
-  );
-}
-
-export default async function JourneyPage({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
-  const { locale } = await params;
-  setRequestLocale(locale);
-
-  return (
-    <Suspense fallback={<div className="text-sm text-muted-foreground">Loading</div>}>
-      <JourneyContent />
-    </Suspense>
   );
 }

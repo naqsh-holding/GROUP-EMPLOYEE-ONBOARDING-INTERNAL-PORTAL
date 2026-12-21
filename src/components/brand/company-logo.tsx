@@ -1,28 +1,29 @@
 import Image from "next/image";
 import { cn } from "cn";
+import { asset } from "@/lib/asset";
 
 const COMPANY_LOGOS: Record<
   string,
   { src: string; width: number; height: number }
 > = {
-  DEG: { src: "/brand/companies/DEG.png", width: 640, height: 141 },
+  DEG: { src: asset("/brand/companies/DEG.png"), width: 640, height: 141 },
   "PROM-EFF": {
-    src: "/brand/companies/PROM-EFF.png",
+    src: asset("/brand/companies/PROM-EFF.png"),
     width: 640,
     height: 149,
   },
   "EFF-CTR": {
-    src: "/brand/companies/EFF-CTR-dark.png",
+    src: asset("/brand/companies/EFF-CTR-dark.png"),
     width: 640,
     height: 134,
   },
   "BRJ-AIR": {
-    src: "/brand/companies/BRJ-AIR.png",
+    src: asset("/brand/companies/BRJ-AIR.png"),
     width: 640,
     height: 119,
   },
-  BRJ: { src: "/brand/companies/BRJ-dark.png", width: 640, height: 249 },
-  DEETS: { src: "/brand/companies/DEETS.png", width: 640, height: 184 },
+  BRJ: { src: asset("/brand/companies/BRJ-dark.png"), width: 640, height: 249 },
+  DEETS: { src: asset("/brand/companies/DEETS.png"), width: 640, height: 184 },
 };
 
 export function CompanyLogo({

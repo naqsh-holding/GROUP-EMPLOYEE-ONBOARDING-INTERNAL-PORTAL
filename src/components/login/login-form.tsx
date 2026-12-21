@@ -7,9 +7,10 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { BadgeCheck, Eye, EyeOff, Lock } from "lucide-react";
+import { useRouter } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { prototypeLogin } from "@/lib/prototype/actions";
+import { clientLogin } from "@/lib/prototype/client-session";
 
 const schema = z.object({
   employeeId: z.string().trim().min(3).max(32),
@@ -20,6 +21,7 @@ type LoginValues = z.infer<typeof schema>;
 
 export function LoginForm() {
   const t = useTranslations("Login");
+  const router = useRouter();
   const [pending, setPending] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const form = useForm<LoginValues>({
@@ -32,16 +34,15 @@ export function LoginForm() {
 
   async function onSubmit(values: LoginValues) {
     setPending(true);
-    const result = await prototypeLogin(values);
+    const result = clientLogin(values);
     setPending(false);
-
-    if (!result) {
-      return;
-    }
 
     if (!result.ok) {
       toast.error(result.error === "invalid" ? t("invalid") : t("credentials"));
+      return;
     }
+
+    router.replace(result.destination);
   }
 
   return (

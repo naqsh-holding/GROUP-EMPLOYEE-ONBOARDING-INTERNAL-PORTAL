@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { cn } from "cn";
+import { asset } from "@/lib/asset";
 
 export function Logo({
   className,
@@ -22,8 +23,8 @@ export function Logo({
         <Image
           src={
             tone === "white"
-              ? "/brand/naqsh-logo-white.png"
-              : "/brand/naqsh-logo-black.png"
+              ? asset("/brand/naqsh-logo-white.png")
+              : asset("/brand/naqsh-logo-black.png")
           }
           alt=""
           width={88}

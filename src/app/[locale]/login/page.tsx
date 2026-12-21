@@ -4,6 +4,7 @@ import { Logo } from "@/components/brand/logo";
 import { LanguageSwitcher } from "@/components/i18n/language-switcher";
 import { LoginForm } from "@/components/login/login-form";
 import { PrototypeBanner } from "@/components/layout/prototype-banner";
+import { asset } from "@/lib/asset";
 import { LogIn } from "lucide-react";
 
 export default async function LoginPage({
@@ -19,7 +20,7 @@ export default async function LoginPage({
   return (
     <div className="relative flex min-h-svh flex-col overflow-hidden">
       <Image
-        src="/brand/login-bg.jpg"
+        src={asset("/brand/login-bg.jpg")}
         alt=""
         fill
         priority

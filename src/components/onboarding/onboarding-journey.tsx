@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -9,9 +9,11 @@ import { Badge } from "@/components/ui/badge";
 import { LanguageSwitcher } from "@/components/i18n/language-switcher";
 import { CompanyLogo } from "@/components/brand/company-logo";
 import {
-  completeOnboarding,
-  saveOnboardingProgress,
-} from "@/lib/prototype/actions";
+  clientCompleteOnboarding,
+  clientSaveOnboarding,
+  readClientOnboarding,
+} from "@/lib/prototype/client-session";
+import { useRouter } from "@/i18n/navigation";
 import {
   requiredPolicyIds,
   sampleCompanies,
@@ -73,6 +75,7 @@ export function OnboardingJourney({
   const t = useTranslations("Onboarding");
   const common = useTranslations("Common");
   const locale = useLocale();
+  const router = useRouter();
   const isArabic = locale === "ar";
   const [progress, setProgress] = useState(initialProgress);
   const progressRef = useRef(initialProgress);
@@ -82,6 +85,12 @@ export function OnboardingJourney({
     "forward",
   );
   const [pending, startTransition] = useTransition();
+
+  useEffect(() => {
+    const stored = readClientOnboarding();
+    progressRef.current = stored;
+    setProgress(stored);
+  }, []);
 
   const step = progress.currentStep;
   const setupGuideIndex = Math.min(
@@ -122,7 +131,7 @@ export function OnboardingJourney({
     setProgress(next);
     saveQueue.current = saveQueue.current
       .then(async () => {
-        await saveOnboardingProgress(progressRef.current);
+        clientSaveOnboarding(progressRef.current);
       })
       .catch(() => undefined);
   }
@@ -231,18 +240,21 @@ export function OnboardingJourney({
   }
 
   function finish() {
-    startTransition(async () => {
+    startTransition(() => {
       const current = progressRef.current;
-      const result = await completeOnboarding({
+      const result = clientCompleteOnboarding({
         ...current,
         completedSteps: current.completedSteps.includes(5)
           ? current.completedSteps
           : [...current.completedSteps, 5],
       });
 
-      if (result && !result.ok) {
+      if (!result.ok) {
         toast.error(t("cannotSkip"));
+        return;
       }
+
+      router.replace("/");
     });
   }
 

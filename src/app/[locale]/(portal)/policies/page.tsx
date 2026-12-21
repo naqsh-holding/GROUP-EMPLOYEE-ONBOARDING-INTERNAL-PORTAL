@@ -1,17 +1,20 @@
-import { Suspense } from "react";
 import { getLocale, getTranslations, setRequestLocale } from "next-intl/server";
 import { PageHeader } from "@/components/layout/page-header";
 import { Badge } from "@/components/ui/badge";
 import { samplePolicies } from "@/lib/prototype/data";
-import { getOnboardingProgress } from "@/lib/prototype/session";
 import { Reveal } from "@/components/motion/reveal";
 import { PolicyBook } from "@/components/policies/policy-book";
 
-async function PoliciesContent() {
+export default async function PoliciesPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  setRequestLocale(locale);
   const t = await getTranslations("Policies");
   const onboarding = await getTranslations("Onboarding");
   const common = await getTranslations("Common");
-  const progress = await getOnboardingProgress();
   const isArabic = (await getLocale()) === "ar";
 
   return (
@@ -33,9 +36,7 @@ async function PoliciesContent() {
                   <span />
                 )}
                 <p className="text-xs text-muted-foreground">
-                  {progress.acknowledgedPolicyIds.includes(policy.id)
-                    ? onboarding("acknowledged")
-                    : onboarding("acknowledge")}
+                  {onboarding("acknowledged")}
                 </p>
               </div>
             </div>
@@ -43,20 +44,5 @@ async function PoliciesContent() {
         ))}
       </div>
     </div>
-  );
-}
-
-export default async function PoliciesPage({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
-  const { locale } = await params;
-  setRequestLocale(locale);
-
-  return (
-    <Suspense fallback={<div className="text-sm text-muted-foreground">Loading</div>}>
-      <PoliciesContent />
-    </Suspense>
   );
 }
