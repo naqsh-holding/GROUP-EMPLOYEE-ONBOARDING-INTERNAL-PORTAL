@@ -100,11 +100,20 @@ export function TeamDragStrip({
           const memberName = isArabic ? member.nameAr : member.nameEn;
           const memberTitle = isArabic ? member.titleAr : member.titleEn;
 
+          const darkAvatar =
+            member.photo.includes("male-avatar") ||
+            member.photo.includes("female-avatar");
+
           return (
             <a
               key={member.email}
               href={`mailto:${member.email}`}
-              className="group relative block h-full w-[min(42vw,220px)] shrink-0 overflow-hidden border-e border-black/10 bg-[#f3f3f3] last:border-e-0"
+              className={cn(
+                "group relative block h-full w-[min(42vw,220px)] shrink-0 overflow-hidden border-e last:border-e-0",
+                darkAvatar
+                  ? "border-white/10 bg-black"
+                  : "border-black/10 bg-[#f3f3f3]",
+              )}
               onClick={(event) => {
                 if (moved.current) {
                   event.preventDefault();
@@ -116,15 +125,45 @@ export function TeamDragStrip({
                 alt={memberName}
                 fill
                 sizes="220px"
-                className="object-cover object-top grayscale contrast-110 transition-transform duration-500 group-hover:scale-[1.03]"
+                className={cn(
+                  "object-cover transition-transform duration-500 group-hover:scale-[1.03]",
+                  darkAvatar
+                    ? "object-center"
+                    : "object-top grayscale contrast-110",
+                )}
                 draggable={false}
               />
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#f3f3f3] to-transparent" />
-              <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex translate-y-1 flex-col items-center px-3 pt-5 text-center opacity-0 transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100">
-                <p className="text-[11px] tracking-wide text-neutral-500 drop-shadow-[0_1px_8px_rgba(255,255,255,0.85)]">
+              <div
+                className={cn(
+                  "pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b to-transparent",
+                  darkAvatar ? "from-black/80" : "from-[#f3f3f3]",
+                )}
+              />
+              <div
+                className={cn(
+                  "pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t to-transparent",
+                  darkAvatar ? "from-black" : "from-[#f3f3f3]",
+                )}
+              />
+              <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex flex-col items-center px-3 pt-5 text-center">
+                <p
+                  className={cn(
+                    "text-[11px] tracking-wide",
+                    darkAvatar
+                      ? "text-white/70 drop-shadow-[0_1px_8px_rgba(0,0,0,0.85)]"
+                      : "text-neutral-500 drop-shadow-[0_1px_8px_rgba(255,255,255,0.85)]",
+                  )}
+                >
                   {memberTitle}
                 </p>
-                <p className="mt-1 text-sm font-medium text-neutral-800 drop-shadow-[0_1px_8px_rgba(255,255,255,0.85)]">
+                <p
+                  className={cn(
+                    "mt-1 text-sm font-medium",
+                    darkAvatar
+                      ? "text-white drop-shadow-[0_1px_8px_rgba(0,0,0,0.85)]"
+                      : "text-neutral-800 drop-shadow-[0_1px_8px_rgba(255,255,255,0.85)]",
+                  )}
+                >
                   {memberName}
                 </p>
               </div>

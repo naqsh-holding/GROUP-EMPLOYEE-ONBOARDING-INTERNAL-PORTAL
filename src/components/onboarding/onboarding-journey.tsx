@@ -300,7 +300,12 @@ export function OnboardingJourney({
   }
 
   return (
-    <div className="onboarding-light flex h-svh overflow-hidden bg-background text-foreground">
+    <div
+      className={cn(
+        "flex h-svh overflow-hidden bg-background text-foreground",
+        step === 2 ? "onboarding-dark" : "onboarding-light",
+      )}
+    >
       <OnboardingRail
         stepCount={ONBOARDING_STEP_COUNT}
         currentStep={step}
@@ -312,6 +317,7 @@ export function OnboardingJourney({
           total: ONBOARDING_STEP_COUNT,
         })}
         collapsed={step === 6}
+        inverted={step === 2}
       />
 
       <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
