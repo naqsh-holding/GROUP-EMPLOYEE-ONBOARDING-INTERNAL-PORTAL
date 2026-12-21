@@ -75,7 +75,11 @@
   },
   "Companies": {
     "title": "Group Companies",
-    "description": "Browse every published company profile in the group."
+    "description": "Browse every published company profile in the group.",
+    "portfolioTitle": "Our Portfolio",
+    "filter": "Filter",
+    "all": "All",
+    "visit": "Visit website"
   },
   "Department": {
     "title": "My Department & Team",

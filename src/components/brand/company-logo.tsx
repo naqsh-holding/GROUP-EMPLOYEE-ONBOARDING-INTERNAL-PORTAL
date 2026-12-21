@@ -36,7 +36,7 @@ export function CompanyLogo({
   code: string;
   name: string;
   className?: string;
-  size?: "md" | "lg";
+  size?: "md" | "lg" | "tile";
   showName?: boolean;
 }) {
   const logo = COMPANY_LOGOS[code];
@@ -45,14 +45,18 @@ export function CompanyLogo({
     <figure
       className={cn(
         "flex shrink-0 flex-col items-center justify-center gap-3 text-center",
-        size === "lg" ? "w-auto max-w-[11rem]" : "w-44",
+        size === "tile"
+          ? "w-full max-w-[11rem]"
+          : size === "lg"
+            ? "w-auto max-w-[11rem]"
+            : "w-44",
         className,
       )}
     >
       <div
         className={cn(
           "flex w-full items-center justify-center",
-          size === "lg" ? "h-12" : "h-14",
+          size === "tile" ? "h-16" : size === "lg" ? "h-12" : "h-14",
         )}
       >
         {logo ? (
@@ -63,7 +67,7 @@ export function CompanyLogo({
             height={logo.height}
             className={cn(
               "w-auto object-contain object-center",
-              size === "lg" ? "max-h-10" : "max-h-12",
+              size === "tile" ? "max-h-14" : size === "lg" ? "max-h-10" : "max-h-12",
             )}
           />
         ) : (
