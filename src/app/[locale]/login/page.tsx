@@ -20,12 +20,12 @@ export default async function LoginPage({
   return (
     <div className="relative flex min-h-svh flex-col overflow-hidden">
       <Image
-        src={asset("/brand/login-bg.jpg")}
+        src={asset("/brand/login-bg-naqsh.jpg")}
         alt=""
         fill
         priority
         sizes="100vw"
-        className="object-cover object-center"
+        className="object-cover object-[center_60%]"
       />
       <div className="absolute inset-0 bg-black/20" aria-hidden />
 

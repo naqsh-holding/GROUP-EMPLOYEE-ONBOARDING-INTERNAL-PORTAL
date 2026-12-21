@@ -62,7 +62,7 @@
     "settings": "Settings"
   },
   "Home": {
-    "eyebrow": "Employee portal",
+    "eyebrow": "Your daily desk",
     "welcome": "Welcome back, {name}",
     "description": "Your permanent workspace for company information, setup guides, and policies.",
     "email": "Registered work email",
@@ -88,7 +88,10 @@
   "Guides": {
     "title": "Setup Guides",
     "description": "Instructional guides for internal systems. These pages do not provision third-party accounts.",
-    "steps": "Steps"
+    "steps": "Steps",
+    "appStore": "App Store",
+    "playStore": "Google Play",
+    "whatsappJoin": "Join WhatsApp group"
   },
   "Policies": {
     "title": "Rules & Regulations",
@@ -106,6 +109,13 @@
   "Onboarding": {
     "progress": "Step {current} of {total}",
     "emailLabel": "Registered work email",
+    "passwordLabel": "Temporary password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "copyEmail": "Copy work email",
+    "copyPassword": "Copy password",
+    "copied": "Copied to clipboard",
+    "copyFailed": "Could not copy. Try again.",
     "steps": {
       "welcome": "Welcome",
       "group": "The group",
@@ -115,19 +125,39 @@
       "policies": "Rules",
       "complete": "Complete"
     },
+    "eyebrows": {
+      "group": "Across the constellation",
+      "company": "Your new home base",
+      "role": "Where you fit in",
+      "setup": "Tools of the trade",
+      "guide": "Setup chapter {current}",
+      "policy": "Rule book {current}",
+      "accept": "One last handshake",
+      "complete": "Doors open"
+    },
     "welcomeTitle": "Welcome to the group, {name}",
     "welcomeBody": "This guided journey introduces the group, your company, your role, the systems you will use, and the policies you must acknowledge before entering the employee portal.",
+    "ceoMessage": "Welcome to Naqsh, {name}. We are glad you are here. Take this journey to understand our group, your company, and the standards we share — then begin building with us.",
     "groupTitle": "One group, several companies",
     "groupBody": "Naqsh Holding brings together development, facilities, and digital companies. You can browse every published company profile after onboarding.",
     "companyLogos": "Group company logos",
     "companyTitle": "Your assigned company",
-    "companyBody": "You are joining {company}. This profile will later include services, leadership, departments, and contacts maintained by content administrators.",
+    "companyBody": "You are joining {company}. Use the links below for the website, social channels, location, and key team contacts.",
+    "companyLinksLabel": "Website & socials",
+    "companyWebsite": "Website",
+    "companyTeamLabel": "Team members",
+    "companyTeamOpen": "Show team members",
+    "companyTeamClose": "Hide team members",
+    "companyTeamDrag": "DRAG",
     "roleTitle": "Your role and team",
     "roleBody": "These details come from HR. Use them to understand your responsibilities and who to contact.",
     "setupTitle": "Set up your internal systems",
-    "setupBody": "Follow each guide in order. Account creation for Malachite, Open Now, and WhatsApp happens outside this portal.",
+    "setupBody": "Three tools to get online: Malachite for clients, Open Now for doors, and WhatsApp for the team pulse.",
     "guideProgress": "Guide {current} of {total}",
     "guideSteps": "Steps",
+    "guideAppStore": "App Store",
+    "guidePlayStore": "Google Play",
+    "guideWhatsappJoin": "Join WhatsApp group",
     "policiesTitle": "Rules and regulations",
     "policiesBody": "Read each rule book in order. After the last policy, accept all terms and conditions to continue.",
     "policyProgress": "Policy {current} of {total}",
@@ -139,12 +169,14 @@
     "acknowledged": "Accepted",
     "completeTitle": "You are ready to begin",
     "completeBody": "Onboarding is complete. The employee portal will remain available as your permanent information and resource workspace.",
+    "completeAsk": "Is she in?",
+    "completeReply": "Yes she is",
     "enterPortal": "Enter the portal",
     "cannotSkip": "Complete this step before continuing.",
     "policyRequired": "Accept all terms and conditions before continuing."
   },
   "Admin": {
-    "eyebrow": "Administration",
+    "eyebrow": "Behind the curtain",
     "title": "Operations overview",
     "description": "A protected workspace for HR, content, and system administrators. Permission checks will be enforced on the server in Phase 2.",
     "employees": "Employees",

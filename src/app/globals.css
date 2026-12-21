@@ -199,6 +199,112 @@ html[lang="ar"] {
   animation: onboarding-slide-back 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+@keyframes company-team-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.company-team-reveal {
+  animation: company-team-in 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.company-team-member {
+  animation: company-team-in 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes company-liquid-in {
+  0% {
+    opacity: 0;
+    filter: blur(18px);
+    transform: translateY(28px) scale(0.88);
+  }
+  55% {
+    opacity: 1;
+    filter: blur(6px);
+    transform: translateY(8px) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0) scale(1);
+  }
+}
+
+.company-liquid-intro {
+  will-change: transform, filter, opacity;
+}
+
+.company-liquid-item {
+  animation: company-liquid-in 980ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.company-compact-stage {
+  transform: translate3d(0, min(22vh, 9.5rem), 0);
+  transition:
+    transform 1.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.company-compact-stage.is-compact {
+  transform: translate3d(0, 0, 0);
+}
+
+@keyframes complete-chat-pop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.72);
+  }
+  62% {
+    opacity: 1;
+    transform: translate3d(0, -2px, 0) scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.complete-chat-pop {
+  animation: complete-chat-pop 520ms cubic-bezier(0.22, 1.15, 0.36, 1) both;
+}
+
+.complete-enter-btn {
+  transition:
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 320ms ease,
+    background-color 200ms ease,
+    opacity 400ms ease;
+}
+
+.complete-enter-btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.14);
+}
+
+.complete-enter-btn:active {
+  transform: translateY(0) scale(0.99);
+}
+
+.team-drag-scroller {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  cursor: grab;
+}
+
+.team-drag-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.team-drag-scroller:active {
+  cursor: grabbing;
+}
+
 @keyframes reveal-progress {
   from {
     transform: scaleX(0.35);

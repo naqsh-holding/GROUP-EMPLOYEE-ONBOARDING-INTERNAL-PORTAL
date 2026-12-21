@@ -1,5 +1,13 @@
 import type { SampleEmployee } from "@/types/portal";
 
+export const sampleCeo = {
+  nameEn: "Mohammed Bin Faihan",
+  nameAr: "محمد بن فيحان",
+  titleEn: "Chief Executive Officer",
+  titleAr: "الرئيس التنفيذي",
+  imageSrc: "/brand/ceo-portrait.png",
+} as const;
+
 export const sampleEmployee: SampleEmployee = {
   employeeId: "EMP-10482",
   fullNameEn: "Sara Al-Harbi",
@@ -37,8 +45,66 @@ export const sampleCompanies = [
     nameAr: "ديغريز",
     summaryEn: "A degrees group company focused on brand, experience, and creative delivery.",
     summaryAr: "شركة ضمن مجموعة نقش تركز على الهوية والتجربة والتسليم الإبداعي.",
-    locationEn: "Riyadh",
-    locationAr: "الرياض",
+    locationEn: "Riyadh — King Abdullah Financial District",
+    locationAr: "الرياض — مركز الملك عبدالله المالي",
+    website: "https://degrees.example",
+    mapsUrl: "https://maps.example/riyadh-kafd",
+    socials: {
+      linkedin: "https://www.linkedin.com/company/degrees-example",
+      x: "https://x.com/degrees_example",
+      instagram: "https://www.instagram.com/degrees.example",
+    },
+    team: [
+      {
+        nameEn: "Noura Al-Qahtani",
+        nameAr: "نورة القحطاني",
+        titleEn: "Managing Director",
+        titleAr: "المديرة التنفيذية",
+        email: "noura.alqahtani@degrees.example",
+      },
+      {
+        nameEn: "Faisal Al-Mutairi",
+        nameAr: "فيصل المطيري",
+        titleEn: "Head of Creative",
+        titleAr: "رئيس الإبداع",
+        email: "faisal.almutairi@degrees.example",
+      },
+      {
+        nameEn: "Hana Al-Rashid",
+        nameAr: "هناء الراشد",
+        titleEn: "People Partner",
+        titleAr: "شريكة الموارد البشرية",
+        email: "hana.alrashid@degrees.example",
+      },
+      {
+        nameEn: "Majed Al-Harbi",
+        nameAr: "ماجد الحربي",
+        titleEn: "Brand Strategist",
+        titleAr: "خبير استراتيجية العلامة",
+        email: "majed.alharbi@degrees.example",
+      },
+      {
+        nameEn: "Lina Al-Faris",
+        nameAr: "لينا الفارس",
+        titleEn: "Client Lead",
+        titleAr: "قائدة العملاء",
+        email: "lina.alfaris@degrees.example",
+      },
+      {
+        nameEn: "Rami Al-Dosari",
+        nameAr: "رامي الدوسري",
+        titleEn: "Production Manager",
+        titleAr: "مدير الإنتاج",
+        email: "rami.aldosari@degrees.example",
+      },
+      {
+        nameEn: "Jana Al-Otaibi",
+        nameAr: "جنى العتيبي",
+        titleEn: "Studio Coordinator",
+        titleAr: "منسقة الاستوديو",
+        email: "jana.alotaibi@degrees.example",
+      },
+    ],
   },
   {
     code: "PROM-EFF",
@@ -48,6 +114,29 @@ export const sampleCompanies = [
     summaryAr: "تدعم العمليات الترويجية وبرامج الكفاءة وتنفيذ الحملات.",
     locationEn: "Riyadh",
     locationAr: "الرياض",
+    website: "https://promotion-efficiency.example",
+    mapsUrl: "https://maps.example/riyadh",
+    socials: {
+      linkedin: "https://www.linkedin.com/company/promotion-efficiency-example",
+      x: "https://x.com/prom_eff_example",
+      instagram: "https://www.instagram.com/prom.efficiency.example",
+    },
+    team: [
+      {
+        nameEn: "Yousef Al-Harbi",
+        nameAr: "يوسف الحربي",
+        titleEn: "General Manager",
+        titleAr: "المدير العام",
+        email: "yousef.alharbi@promotion-efficiency.example",
+      },
+      {
+        nameEn: "Maha Al-Otaibi",
+        nameAr: "مها العتيبي",
+        titleEn: "Operations Lead",
+        titleAr: "قائدة العمليات",
+        email: "maha.alotaibi@promotion-efficiency.example",
+      },
+    ],
   },
   {
     code: "EFF-CTR",
@@ -57,6 +146,29 @@ export const sampleCompanies = [
     summaryAr: "يقدم التميز التشغيلي وخدمات الكفاءة المشتركة عبر المجموعة.",
     locationEn: "Riyadh",
     locationAr: "الرياض",
+    website: "https://efficiency-center.example",
+    mapsUrl: "https://maps.example/riyadh",
+    socials: {
+      linkedin: "https://www.linkedin.com/company/efficiency-center-example",
+      x: "https://x.com/effcenter_example",
+      instagram: "https://www.instagram.com/efficiency.center.example",
+    },
+    team: [
+      {
+        nameEn: "Sami Al-Dosari",
+        nameAr: "سامي الدوسري",
+        titleEn: "Center Director",
+        titleAr: "مدير المركز",
+        email: "sami.aldosari@efficiency-center.example",
+      },
+      {
+        nameEn: "Reem Al-Shammari",
+        nameAr: "ريم الشمري",
+        titleEn: "Service Excellence Lead",
+        titleAr: "قائدة تميز الخدمة",
+        email: "reem.alshammari@efficiency-center.example",
+      },
+    ],
   },
   {
     code: "BRJ-AIR",
@@ -66,6 +178,29 @@ export const sampleCompanies = [
     summaryAr: "خدمات الطيران والتنقل المرتبطة بمحفظة بروج.",
     locationEn: "Riyadh",
     locationAr: "الرياض",
+    website: "https://burooj-air.example",
+    mapsUrl: "https://maps.example/riyadh",
+    socials: {
+      linkedin: "https://www.linkedin.com/company/burooj-air-example",
+      x: "https://x.com/buroojair_example",
+      instagram: "https://www.instagram.com/burooj.air.example",
+    },
+    team: [
+      {
+        nameEn: "Turki Al-Ghamdi",
+        nameAr: "تركي الغامدي",
+        titleEn: "Aviation Director",
+        titleAr: "مدير الطيران",
+        email: "turki.alghamdi@burooj-air.example",
+      },
+      {
+        nameEn: "Lama Al-Shehri",
+        nameAr: "لمى الشهري",
+        titleEn: "Fleet Coordinator",
+        titleAr: "منسقة الأسطول",
+        email: "lama.alshehri@burooj-air.example",
+      },
+    ],
   },
   {
     code: "BRJ",
@@ -75,6 +210,29 @@ export const sampleCompanies = [
     summaryAr: "إدارة الأملاك والعنوان لمحفظة بروج العقارية.",
     locationEn: "Riyadh",
     locationAr: "الرياض",
+    website: "https://burooj.example",
+    mapsUrl: "https://maps.example/riyadh",
+    socials: {
+      linkedin: "https://www.linkedin.com/company/burooj-example",
+      x: "https://x.com/burooj_example",
+      instagram: "https://www.instagram.com/burooj.example",
+    },
+    team: [
+      {
+        nameEn: "Abdullah Al-Anzi",
+        nameAr: "عبدالله العنزي",
+        titleEn: "Property Director",
+        titleAr: "مدير الأملاك",
+        email: "abdullah.alanzi@burooj.example",
+      },
+      {
+        nameEn: "Dana Al-Zahrani",
+        nameAr: "دانة الزهراني",
+        titleEn: "Client Relations Lead",
+        titleAr: "قائدة علاقات العملاء",
+        email: "dana.alzahrani@burooj.example",
+      },
+    ],
   },
   {
     code: "DEETS",
@@ -84,6 +242,29 @@ export const sampleCompanies = [
     summaryAr: "يبني المنتجات والمنصات الرقمية المستخدمة عبر شركات المجموعة.",
     locationEn: "Riyadh",
     locationAr: "الرياض",
+    website: "https://deets.example",
+    mapsUrl: "https://maps.example/riyadh",
+    socials: {
+      linkedin: "https://www.linkedin.com/company/deets-example",
+      x: "https://x.com/deets_example",
+      instagram: "https://www.instagram.com/deets.example",
+    },
+    team: [
+      {
+        nameEn: "Omar Al-Subaie",
+        nameAr: "عمر السبيعي",
+        titleEn: "Product Director",
+        titleAr: "مدير المنتج",
+        email: "omar.alsubaie@deets.example",
+      },
+      {
+        nameEn: "Alya Al-Naimi",
+        nameAr: "علياء النعيمي",
+        titleEn: "Engineering Lead",
+        titleAr: "قائدة الهندسة",
+        email: "alya.alnaimi@deets.example",
+      },
+    ],
   },
 ] as const;
 
@@ -92,29 +273,46 @@ export const sampleGuides = [
     id: "malachite",
     titleEn: "Malachite CRM",
     titleAr: "نظام مالاكيت لإدارة العلاقات",
-    summaryEn: "How to request access, sign in, and complete your first CRM setup.",
-    summaryAr: "كيفية طلب الصلاحية وتسجيل الدخول وإكمال إعداد نظام إدارة العلاقات.",
+    logo: "/brand/tools/malachite.png",
+    summaryEn:
+      "Your client workspace — track leads, handoffs, and day-to-day account work in one place.",
+    summaryAr:
+      "مساحة عملك مع العملاء — تتبّع الفرص والتسليمات وأعمال الحسابات اليومية في مكان واحد.",
+    benefitEn:
+      "Gives you a live view of customers, tasks, and handoffs so you can work without chasing updates across chats and spreadsheets.",
+    benefitAr:
+      "يمنحك رؤية مباشرة للعملاء والمهام والتسليمات لتعمل دون مطاردة التحديثات عبر المحادثات والجداول.",
     stepsEn: [
       "Ask your reporting manager to confirm that you need Malachite access for your role.",
       "Submit the access request to IT with your employee ID, company, and department.",
-      "Open the invitation email and sign in with your registered work email.",
+      "Install the app, open the invitation, and sign in with your registered work email.",
       "Complete your profile, set your time zone, and review the home workspace.",
       "If sign-in fails, contact the IT help desk before creating a second account.",
     ],
     stepsAr: [
       "اطلب من مديرك المباشر تأكيد حاجتك إلى صلاحية مالاكيت حسب دورك.",
       "قدّم طلب الصلاحية إلى تقنية المعلومات مع رقم الموظف والشركة والإدارة.",
-      "افتح رسالة الدعوة وسجّل الدخول ببريدك الوظيفي المسجّل.",
+      "ثبّت التطبيق وافتح الدعوة وسجّل الدخول ببريدك الوظيفي المسجّل.",
       "أكمل ملفك واضبط المنطقة الزمنية وراجع مساحة العمل الرئيسية.",
       "إذا فشل تسجيل الدخول فتواصل مع مكتب دعم تقنية المعلومات قبل إنشاء حساب ثانٍ.",
     ],
+    appStoreUrl: "https://apps.apple.com/search?term=Malachite%20CRM",
+    playStoreUrl:
+      "https://play.google.com/store/search?q=Malachite%20CRM&c=apps",
   },
   {
     id: "opennow",
     titleEn: "Open Now door access",
     titleAr: "فتح الأبواب عبر Open Now",
-    summaryEn: "Install the app, register your device, and troubleshoot failed door unlocks.",
-    summaryAr: "ثبّت التطبيق وسجّل جهازك وتعرّف على حل مشكلات فتح الأبواب.",
+    logo: "/brand/tools/opennow.png",
+    summaryEn:
+      "Your office key in your pocket — unlock assigned doors from your phone.",
+    summaryAr:
+      "مفتاح مكتبك في جيبك — افتح الأبواب المخصصة من هاتفك.",
+    benefitEn:
+      "Lets you enter the floors and rooms assigned to you without waiting on a badge reprint or a front-desk escort.",
+    benefitAr:
+      "يتيح لك دخول الطوابق والغرف المخصصة لك دون انتظار إعادة طباعة البطاقة أو مرافقة الاستقبال.",
     stepsEn: [
       "Install Open Now from the official App Store or Google Play listing.",
       "Sign in with the work email or employee ID issued by HR.",
@@ -129,48 +327,38 @@ export const sampleGuides = [
       "سجّل هذا الجهاز ثم اختبر فتح أحد مداخل المكتب المحددة.",
       "إذا لم يُفتح الباب فأعد تشغيل التطبيق وتأكد من الصلاحيات وتواصل مع المرافق.",
     ],
+    appStoreUrl: "https://apps.apple.com/search?term=Open%20Now",
+    playStoreUrl:
+      "https://play.google.com/store/search?q=Open%20Now&c=apps",
   },
   {
     id: "whatsapp",
     titleEn: "WhatsApp groups",
     titleAr: "مجموعات واتساب",
-    summaryEn: "Find the official group links for your company and department. Joining is manual.",
-    summaryAr: "اعثر على روابط المجموعات الرسمية لشركتك وإدارتك. الانضمام يتم يدوياً.",
+    logo: "/brand/tools/whatsapp-mark.png",
+    summaryEn:
+      "Your day-to-day pulse — announcements, quick asks, and team coordination.",
+    summaryAr:
+      "نبض يومك — الإعلانات والطلبات السريعة وتنسيق الفريق.",
+    benefitEn:
+      "Keeps you on the official company and team channels so you catch updates fast and know who to ping.",
+    benefitAr:
+      "يبقيك على القنوات الرسمية للشركة والفريق لتصلك التحديثات بسرعة وتعرف من تتواصل معه.",
     stepsEn: [
-      "Ask your manager for the official company and department WhatsApp links.",
-      "Join only groups shared by HR, your manager, or an approved administrator.",
+      "Join only the official WhatsApp group shared through this portal or by HR.",
       "Use your work number if your manager asks you to keep work chats separate.",
-      "Do not forward internal group links outside the company.",
+      "Do not forward the internal group link outside the company.",
+      "Mute noisy threads if needed, but keep notifications on for pinned announcements.",
       "Report unofficial or unknown groups to your manager before joining them.",
     ],
     stepsAr: [
-      "اطلب من مديرك روابط واتساب الرسمية للشركة والإدارة.",
-      "انضم فقط إلى المجموعات التي تشاركها الموارد البشرية أو مديرك أو مسؤول معتمد.",
+      "انضم فقط إلى مجموعة واتساب الرسمية المشتركة عبر هذه البوابة أو من الموارد البشرية.",
       "استخدم رقم العمل إذا طلب منك مديرك فصل محادثات العمل.",
-      "لا تُعد توجيه روابط المجموعات الداخلية خارج الشركة.",
+      "لا تُعد توجيه رابط المجموعة الداخلية خارج الشركة.",
+      "اكتم المحادثات الصاخبة عند الحاجة، وأبقِ الإشعارات مفعّلة للإعلانات المثبّتة.",
       "أبلغ مديرك عن أي مجموعة غير رسمية أو غير معروفة قبل الانضمام إليها.",
     ],
-  },
-  {
-    id: "email",
-    titleEn: "Email and internal systems",
-    titleAr: "البريد والأنظمة الداخلية",
-    summaryEn: "Activate your mailbox, set up MFA, and reach the tools you will use every day.",
-    summaryAr: "فعّل بريدك واضبط التحقق متعدد العوامل وصل إلى الأدوات اليومية.",
-    stepsEn: [
-      "Open the mailbox activation message sent to the contact details on your HR record.",
-      "Set a unique password and turn on multi-factor authentication.",
-      "Sign in to webmail, then add the mailbox to the approved desktop or mobile client.",
-      "Use the same work identity to open the other internal tools listed by IT.",
-      "If activation fails, contact the IT help desk with your employee ID and work email.",
-    ],
-    stepsAr: [
-      "افتح رسالة تفعيل البريد المرسلة إلى بيانات الاتصال المسجّلة لدى الموارد البشرية.",
-      "عيّن كلمة مرور فريدة وفعّل التحقق متعدد العوامل.",
-      "سجّل الدخول إلى البريد عبر الويب ثم أضف الصندوق إلى التطبيق المعتمد على الحاسوب أو الجوال.",
-      "استخدم الهوية الوظيفية نفسها لفتح الأنظمة الداخلية الأخرى التي تحددها تقنية المعلومات.",
-      "إذا فشل التفعيل فتواصل مع مكتب دعم تقنية المعلومات مع رقم الموظف والبريد الوظيفي.",
-    ],
+    whatsappGroupUrl: "https://chat.whatsapp.com/NaqshWelcomeGroup",
   },
 ] as const;
 

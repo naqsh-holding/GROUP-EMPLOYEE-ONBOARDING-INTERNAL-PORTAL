@@ -11,6 +11,7 @@ export function OnboardingRail({
   pending,
   onSelect,
   progressLabel,
+  collapsed = false,
 }: {
   stepCount: number;
   currentStep: number;
@@ -18,9 +19,17 @@ export function OnboardingRail({
   pending?: boolean;
   onSelect: (step: number) => void;
   progressLabel: string;
+  collapsed?: boolean;
 }) {
   return (
-    <aside className="flex h-full w-[4.5rem] shrink-0 flex-col overflow-hidden border-e border-border bg-[#f4f4f5] sm:w-20">
+    <aside
+      className={cn(
+        "flex h-full shrink-0 flex-col overflow-hidden border-e border-border bg-[#f4f4f5] transition-[width,transform,opacity,border-color] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]",
+        collapsed
+          ? "pointer-events-none w-0 min-w-0 -translate-x-full border-transparent opacity-0 rtl:translate-x-full"
+          : "w-[4.5rem] translate-x-0 opacity-100 sm:w-20",
+      )}
+    >
       <div className="flex shrink-0 items-center justify-center px-3 py-5">
         <Logo markOnly tone="black" />
       </div>

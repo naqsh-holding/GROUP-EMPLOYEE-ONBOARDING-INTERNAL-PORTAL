@@ -24,8 +24,24 @@ export default async function GuidesPage({
               index={index}
               title={isArabic ? guide.titleAr : guide.titleEn}
               summary={isArabic ? guide.summaryAr : guide.summaryEn}
+              benefit={isArabic ? guide.benefitAr : guide.benefitEn}
               steps={isArabic ? guide.stepsAr : guide.stepsEn}
               stepsLabel={t("steps")}
+              logo={guide.logo}
+              appStoreLabel={t("appStore")}
+              playStoreLabel={t("playStore")}
+              whatsappLabel={t("whatsappJoin")}
+              appStoreUrl={
+                "appStoreUrl" in guide ? guide.appStoreUrl : undefined
+              }
+              playStoreUrl={
+                "playStoreUrl" in guide ? guide.playStoreUrl : undefined
+              }
+              whatsappGroupUrl={
+                "whatsappGroupUrl" in guide
+                  ? guide.whatsappGroupUrl
+                  : undefined
+              }
             />
           </Reveal>
         ))}

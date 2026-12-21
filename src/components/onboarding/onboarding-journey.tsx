@@ -3,11 +3,11 @@
 import { useEffect, useRef, useState, useTransition } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { toast } from "sonner";
+import { cn } from "cn";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
 import { LanguageSwitcher } from "@/components/i18n/language-switcher";
-import { CompanyLogo } from "@/components/brand/company-logo";
 import {
   clientCompleteOnboarding,
   clientSaveOnboarding,
@@ -16,6 +16,7 @@ import {
 import { useRouter } from "@/i18n/navigation";
 import {
   requiredPolicyIds,
+  sampleCeo,
   sampleCompanies,
   sampleEmployee,
   sampleGuides,
@@ -26,6 +27,10 @@ import type { OnboardingProgress } from "@/types/portal";
 import { Reveal } from "@/components/motion/reveal";
 import { CompanyLogoCarousel } from "@/components/onboarding/company-logo-carousel";
 import { OnboardingRail } from "@/components/onboarding/onboarding-rail";
+import { WelcomeCredentials } from "@/components/onboarding/welcome-credentials";
+import { CeoWelcome } from "@/components/onboarding/ceo-welcome";
+import { CompanyProfile } from "@/components/onboarding/company-profile";
+import { CompleteCelebration } from "@/components/onboarding/complete-celebration";
 import { SetupGuide } from "@/components/guides/setup-guide";
 import { PolicyBook } from "@/components/policies/policy-book";
 
@@ -43,23 +48,51 @@ function StepHeader({
   eyebrow,
   title,
   body,
+  compact = false,
 }: {
   eyebrow: string;
   title: string;
   body: string;
+  compact?: boolean;
 }) {
   return (
-    <div className="mx-auto max-w-2xl space-y-3 text-center">
+    <div
+      className={
+        compact
+          ? "mx-auto max-w-2xl space-y-1 text-center transition-all duration-700"
+          : "mx-auto max-w-2xl space-y-3 text-center transition-all duration-700"
+      }
+    >
       <Reveal>
-        <p className="text-sm font-medium text-primary">{eyebrow}</p>
+        <p
+          className={
+            compact
+              ? "text-[11px] font-medium text-primary"
+              : "text-sm font-medium text-primary"
+          }
+        >
+          {eyebrow}
+        </p>
       </Reveal>
       <Reveal delay={70}>
-        <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+        <h1
+          className={
+            compact
+              ? "text-lg font-semibold tracking-tight text-foreground sm:text-xl"
+              : "text-3xl font-semibold tracking-tight text-foreground sm:text-4xl"
+          }
+        >
           {title}
         </h1>
       </Reveal>
       <Reveal delay={140}>
-        <p className="text-sm leading-6 text-muted-foreground sm:text-base sm:leading-7">
+        <p
+          className={
+            compact
+              ? "text-xs leading-5 text-muted-foreground"
+              : "text-sm leading-6 text-muted-foreground sm:text-base sm:leading-7"
+          }
+        >
           {body}
         </p>
       </Reveal>
@@ -85,6 +118,7 @@ export function OnboardingJourney({
     "forward",
   );
   const [pending, startTransition] = useTransition();
+  const [portalReady, setPortalReady] = useState(false);
 
   useEffect(() => {
     const stored = readClientOnboarding();
@@ -93,6 +127,13 @@ export function OnboardingJourney({
   }, []);
 
   const step = progress.currentStep;
+
+  useEffect(() => {
+    if (step !== 6) {
+      setPortalReady(false);
+    }
+  }, [step]);
+
   const setupGuideIndex = Math.min(
     Math.max(progress.setupGuideIndex, 0),
     sampleGuides.length - 1,
@@ -270,10 +311,18 @@ export function OnboardingJourney({
           current: step + 1,
           total: ONBOARDING_STEP_COUNT,
         })}
+        collapsed={step === 6}
       />
 
       <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
-        <header className="flex shrink-0 items-center justify-between gap-3 px-4 py-4 sm:px-8">
+        <header
+          className={cn(
+            "flex shrink-0 items-center justify-between gap-3 overflow-hidden px-4 transition-[transform,opacity,max-height,padding] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-8",
+            step === 6
+              ? "pointer-events-none max-h-0 -translate-y-full py-0 opacity-0"
+              : "max-h-24 translate-y-0 py-4 opacity-100",
+          )}
+        >
           <p className="truncate text-xs text-muted-foreground sm:text-sm">
             <span className="hidden sm:inline">{breadcrumb}</span>
             <span className="sm:hidden">
@@ -288,7 +337,13 @@ export function OnboardingJourney({
 
         <main className="flex min-h-0 flex-1 flex-col overflow-hidden">
           <div className="min-h-0 flex-1 overflow-y-auto px-4 sm:px-8">
-            <div className="mx-auto flex min-h-full w-full max-w-3xl items-center justify-center py-6 sm:py-10">
+            <div
+              className={
+                step === 2
+                  ? "mx-auto flex min-h-full w-full max-w-5xl items-start justify-center py-4 sm:py-6"
+                  : "mx-auto flex min-h-full w-full max-w-3xl items-center justify-center py-6 sm:py-10"
+              }
+            >
               <div
                 key={
                   step === 4
@@ -305,25 +360,18 @@ export function OnboardingJourney({
               >
                 {step === 0 ? (
                   <section className="space-y-8">
-                    <StepHeader
-                      eyebrow={t("steps.welcome")}
-                      title={t("welcomeTitle", { name })}
-                      body={t("welcomeBody")}
+                    <CeoWelcome
+                      name={isArabic ? sampleCeo.nameAr : sampleCeo.nameEn}
+                      title={isArabic ? sampleCeo.titleAr : sampleCeo.titleEn}
+                      message={t("ceoMessage", { name })}
                     />
-                    <Reveal delay={180}>
+                    <Reveal delay={220}>
                       <div className="mx-auto flex max-w-xl justify-center">
                         <Badge variant="outline">{common("readOnly")}</Badge>
                       </div>
                     </Reveal>
-                    <Reveal delay={220}>
-                      <div className="mx-auto max-w-xl rounded-2xl bg-card p-5 text-center">
-                        <p className="text-xs font-medium tracking-[0.14em] text-muted-foreground uppercase">
-                          {t("emailLabel")}
-                        </p>
-                        <p className="mt-2 font-mono text-sm text-foreground">
-                          {sampleEmployee.workEmail}
-                        </p>
-                      </div>
+                    <Reveal delay={280}>
+                      <WelcomeCredentials email={sampleEmployee.workEmail} />
                     </Reveal>
                   </section>
                 ) : null}
@@ -331,57 +379,47 @@ export function OnboardingJourney({
                 {step === 1 ? (
                   <section className="space-y-8">
                     <StepHeader
-                      eyebrow={t("steps.group")}
+                      eyebrow={t("eyebrows.group")}
                       title={t("groupTitle")}
                       body={t("groupBody")}
                     />
                     <Reveal delay={180}>
-                      <div className="rounded-2xl bg-card px-4 py-6 sm:px-6">
-                        <CompanyLogoCarousel
-                          companies={sampleCompanies}
-                          isArabic={isArabic}
-                          label={t("companyLogos")}
-                        />
-                      </div>
+                      <CompanyLogoCarousel
+                        companies={sampleCompanies}
+                        isArabic={isArabic}
+                        label={t("companyLogos")}
+                      />
                     </Reveal>
                   </section>
                 ) : null}
 
                 {step === 2 ? (
-                  <section className="space-y-8">
-                    <StepHeader
-                      eyebrow={t("steps.company")}
+                  <section className="w-full">
+                    <CompanyProfile
+                      isArabic={isArabic}
+                      code={assignedCompany.code}
+                      name={company}
+                      summary={companySummary}
+                      website={assignedCompany.website}
+                      locationLabel={companyLocation}
+                      mapsUrl={assignedCompany.mapsUrl}
+                      socials={assignedCompany.socials}
+                      team={assignedCompany.team}
+                      eyebrow={t("eyebrows.company")}
                       title={t("companyTitle")}
                       body={t("companyBody", { company })}
                     />
-                    <Reveal delay={180}>
-                      <div className="mx-auto flex max-w-xl flex-col items-center gap-5 rounded-2xl bg-card p-6 text-center sm:flex-row sm:items-center sm:text-start">
-                        <CompanyLogo
-                          code={assignedCompany.code}
-                          name={company}
-                          size="lg"
-                        />
-                        <div className="space-y-2">
-                          <p className="text-sm leading-6 text-muted-foreground">
-                            {companySummary}
-                          </p>
-                          <p className="text-sm text-muted-foreground">
-                            {companyLocation}
-                          </p>
-                        </div>
-                      </div>
-                    </Reveal>
                   </section>
                 ) : null}
 
                 {step === 3 ? (
                   <section className="space-y-8">
                     <StepHeader
-                      eyebrow={t("steps.role")}
+                      eyebrow={t("eyebrows.role")}
                       title={t("roleTitle")}
                       body={t("roleBody")}
                     />
-                    <dl className="mx-auto grid max-w-2xl gap-3 sm:grid-cols-2">
+                    <dl className="mx-auto flex max-w-3xl flex-col gap-8 sm:flex-row sm:items-start sm:justify-center sm:gap-0">
                       {[
                         [
                           isArabic ? "المسمى الوظيفي" : "Job title",
@@ -401,19 +439,21 @@ export function OnboardingJourney({
                             ? sampleEmployee.managerNameAr
                             : sampleEmployee.managerNameEn,
                         ],
-                        [
-                          isArabic ? "رئيس الإدارة" : "Department head",
-                          isArabic
-                            ? sampleEmployee.departmentHeadNameAr
-                            : sampleEmployee.departmentHeadNameEn,
-                        ],
                       ].map(([label, value], index) => (
-                        <Reveal key={label} delay={150 + index * 70}>
-                          <div className="rounded-2xl bg-card p-5 text-start">
-                            <dt className="text-xs font-medium text-muted-foreground">
+                        <Reveal
+                          key={label}
+                          delay={150 + index * 70}
+                          className={
+                            index > 0
+                              ? "sm:border-s sm:border-border sm:ps-10 sm:ms-10"
+                              : undefined
+                          }
+                        >
+                          <div className="text-center">
+                            <dt className="text-[11px] font-medium tracking-[0.14em] text-muted-foreground uppercase">
                               {label}
                             </dt>
-                            <dd className="mt-2 text-sm font-medium text-foreground">
+                            <dd className="mt-2 text-base font-medium tracking-tight text-foreground sm:text-lg">
                               {value}
                             </dd>
                           </div>
@@ -426,9 +466,8 @@ export function OnboardingJourney({
                 {step === 4 && currentGuide ? (
                   <section className="space-y-8">
                     <StepHeader
-                      eyebrow={t("guideProgress", {
+                      eyebrow={t("eyebrows.guide", {
                         current: setupGuideIndex + 1,
-                        total: sampleGuides.length,
                       })}
                       title={t("setupTitle")}
                       body={t("setupBody")}
@@ -446,12 +485,36 @@ export function OnboardingJourney({
                             ? currentGuide.summaryAr
                             : currentGuide.summaryEn
                         }
+                        benefit={
+                          isArabic
+                            ? currentGuide.benefitAr
+                            : currentGuide.benefitEn
+                        }
                         steps={
                           isArabic
                             ? currentGuide.stepsAr
                             : currentGuide.stepsEn
                         }
                         stepsLabel={t("guideSteps")}
+                        logo={currentGuide.logo}
+                        appStoreLabel={t("guideAppStore")}
+                        playStoreLabel={t("guidePlayStore")}
+                        whatsappLabel={t("guideWhatsappJoin")}
+                        appStoreUrl={
+                          "appStoreUrl" in currentGuide
+                            ? currentGuide.appStoreUrl
+                            : undefined
+                        }
+                        playStoreUrl={
+                          "playStoreUrl" in currentGuide
+                            ? currentGuide.playStoreUrl
+                            : undefined
+                        }
+                        whatsappGroupUrl={
+                          "whatsappGroupUrl" in currentGuide
+                            ? currentGuide.whatsappGroupUrl
+                            : undefined
+                        }
                       />
                     </Reveal>
                   </section>
@@ -460,9 +523,8 @@ export function OnboardingJourney({
                 {step === 5 && currentPolicy ? (
                   <section className="space-y-8">
                     <StepHeader
-                      eyebrow={t("policyProgress", {
+                      eyebrow={t("eyebrows.policy", {
                         current: policyIndex + 1,
-                        total: samplePolicies.length,
                       })}
                       title={t("policiesTitle")}
                       body={t("policiesBody")}
@@ -488,7 +550,7 @@ export function OnboardingJourney({
                 {step === 5 && !currentPolicy ? (
                   <section className="space-y-8">
                     <StepHeader
-                      eyebrow={t("steps.policies")}
+                      eyebrow={t("eyebrows.accept")}
                       title={t("acceptTitle")}
                       body={t("acceptBody")}
                     />
@@ -532,41 +594,64 @@ export function OnboardingJourney({
                 ) : null}
 
                 {step === 6 ? (
-                  <section className="space-y-8">
-                    <StepHeader
-                      eyebrow={t("steps.complete")}
-                      title={t("completeTitle")}
-                      body={t("completeBody")}
+                  <div className="flex w-full flex-col items-center">
+                    <CompleteCelebration
+                      ask={t("completeAsk")}
+                      reply={t("completeReply")}
+                      isArabic={isArabic}
+                      onReady={setPortalReady}
                     />
-                  </section>
+                    <div
+                      className={cn(
+                        "mt-6 flex w-full max-w-xs flex-col items-center gap-2 transition-[transform,opacity] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                        portalReady
+                          ? "translate-y-0 opacity-100"
+                          : "pointer-events-none translate-y-4 opacity-0",
+                      )}
+                    >
+                      <Button
+                        type="button"
+                        size="lg"
+                        className="complete-enter-btn h-11 w-full rounded-full bg-primary px-8 text-sm font-medium text-primary-foreground hover:bg-primary/90"
+                        disabled={pending || !portalReady}
+                        onClick={finish}
+                      >
+                        {t("enterPortal")}
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        className="text-muted-foreground transition-opacity duration-300 hover:text-foreground"
+                        disabled={pending}
+                        onClick={goBack}
+                      >
+                        {common("back")}
+                      </Button>
+                    </div>
+                  </div>
                 ) : null}
               </div>
             </div>
           </div>
 
-          <footer className="shrink-0 border-t border-border/60 bg-background/90 px-4 py-4 backdrop-blur-sm sm:px-8 sm:py-5">
+          <footer
+            className={cn(
+              "shrink-0 overflow-hidden border-t border-border/60 bg-background/90 px-4 backdrop-blur-sm transition-[transform,opacity,max-height,padding,border-color] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-8",
+              step === 6
+                ? "pointer-events-none max-h-0 translate-y-full border-transparent py-0 opacity-0"
+                : "max-h-40 translate-y-0 py-4 opacity-100 sm:py-5",
+            )}
+          >
             <div className="mx-auto flex w-full max-w-xs flex-col items-center gap-2">
-              {step < 6 ? (
-                <Button
-                  type="button"
-                  size="lg"
-                  className="h-11 w-full rounded-full bg-primary px-8 text-sm font-medium text-primary-foreground transition-[transform,opacity] duration-300 hover:bg-primary/90"
-                  disabled={pending}
-                  onClick={continueForward}
-                >
-                  {common("continue")}
-                </Button>
-              ) : (
-                <Button
-                  type="button"
-                  size="lg"
-                  className="h-11 w-full rounded-full bg-primary px-8 text-sm font-medium text-primary-foreground transition-[transform,opacity] duration-300 hover:bg-primary/90"
-                  disabled={pending}
-                  onClick={finish}
-                >
-                  {t("enterPortal")}
-                </Button>
-              )}
+              <Button
+                type="button"
+                size="lg"
+                className="h-11 w-full rounded-full bg-primary px-8 text-sm font-medium text-primary-foreground transition-[transform,opacity] duration-300 hover:bg-primary/90"
+                disabled={pending}
+                onClick={continueForward}
+              >
+                {common("continue")}
+              </Button>
               <div className="flex h-9 items-center justify-center">
                 {step > 0 ? (
                   <Button
