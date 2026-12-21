@@ -1,0 +1,158 @@
+{
+  "Metadata": {
+    "title": "Naqsh Portal",
+    "description": "Employee onboarding and internal knowledge portal for the Naqsh group."
+  },
+  "Common": {
+    "language": "Language",
+    "continue": "Continue",
+    "back": "Back",
+    "signOut": "Sign out",
+    "openAdmin": "Admin",
+    "openPortal": "Employee portal",
+    "learnMore": "Learn more",
+    "sampleData": "Sample data for the Phase 1 visual prototype",
+    "required": "Required",
+    "readOnly": "Read only"
+  },
+  "Prototype": {
+    "banner": "Phase 1 visual prototype — sample employee data only. Real authentication and backend modules arrive in later phases.",
+    "demoHint": "Prototype credentials: EMP-10482 / Welcome123"
+  },
+  "Login": {
+    "title": "Sign in with employee ID",
+    "description": "Use the employee ID issued by HR to open your Naqsh workspace.",
+    "employeeId": "Employee ID",
+    "employeeIdPlaceholder": "Employee ID",
+    "password": "Password",
+    "submit": "Get Started",
+    "forgot": "Forgot password?",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "help": "If you cannot sign in, contact HR. Passwords are never stored in the HR workbook.",
+    "invalid": "Enter a valid employee ID and a password of at least 8 characters.",
+    "credentials": "Those prototype credentials were not recognised."
+  },
+  "Nav": {
+    "home": "Home",
+    "companies": "Group Companies",
+    "department": "My Department & Team",
+    "onboarding": "Onboarding",
+    "guides": "Setup Guides",
+    "policies": "Rules & Regulations",
+    "resources": "Resources",
+    "profile": "My Profile",
+    "workspace": "Workspace",
+    "admin": "Administration"
+  },
+  "AdminNav": {
+    "dashboard": "Dashboard",
+    "employees": "Employees",
+    "imports": "Excel Import",
+    "companies": "Companies",
+    "departments": "Departments",
+    "org": "Organisation Structure",
+    "onboarding": "Onboarding Management",
+    "guides": "Setup Guides",
+    "policies": "Policy Management",
+    "resources": "Resources",
+    "announcements": "Announcements",
+    "permissions": "Permissions",
+    "audit": "Audit Logs",
+    "settings": "Settings"
+  },
+  "Home": {
+    "eyebrow": "Employee portal",
+    "welcome": "Welcome back, {name}",
+    "description": "Your permanent workspace for company information, setup guides, and policies.",
+    "email": "Registered work email",
+    "manager": "Reporting manager",
+    "pending": "Pending tasks",
+    "pendingEmpty": "No pending onboarding tasks.",
+    "announcements": "Important announcements",
+    "resources": "Recently updated resources",
+    "quickLinks": "Quick links"
+  },
+  "Companies": {
+    "title": "Group Companies",
+    "description": "Browse every published company profile in the group."
+  },
+  "Department": {
+    "title": "My Department & Team",
+    "description": "Your role, reporting line, and the people you work with most closely."
+  },
+  "Journey": {
+    "title": "Onboarding",
+    "description": "Review the welcome journey you completed. Future policy updates will appear here without restarting onboarding."
+  },
+  "Guides": {
+    "title": "Setup Guides",
+    "description": "Instructional guides for internal systems. These pages do not provision third-party accounts.",
+    "steps": "Steps"
+  },
+  "Policies": {
+    "title": "Rules & Regulations",
+    "description": "Read group policies and confirm acknowledgements when a version requires it."
+  },
+  "Resources": {
+    "title": "Resources",
+    "description": "Shared documents, contacts, and reference material for employees."
+  },
+  "Profile": {
+    "title": "My Profile",
+    "description": "HR-controlled employee information imported from the official workbook.",
+    "locked": "These fields are managed by HR and cannot be edited here."
+  },
+  "Onboarding": {
+    "progress": "Step {current} of {total}",
+    "emailLabel": "Registered work email",
+    "steps": {
+      "welcome": "Welcome",
+      "group": "The group",
+      "company": "Your company",
+      "role": "Your role",
+      "setup": "System setup",
+      "policies": "Rules",
+      "complete": "Complete"
+    },
+    "welcomeTitle": "Welcome to the group, {name}",
+    "welcomeBody": "This guided journey introduces the group, your company, your role, the systems you will use, and the policies you must acknowledge before entering the employee portal.",
+    "groupTitle": "One group, several companies",
+    "groupBody": "Naqsh Holding brings together development, facilities, and digital companies. You can browse every published company profile after onboarding.",
+    "companyLogos": "Group company logos",
+    "companyTitle": "Your assigned company",
+    "companyBody": "You are joining {company}. This profile will later include services, leadership, departments, and contacts maintained by content administrators.",
+    "roleTitle": "Your role and team",
+    "roleBody": "These details come from HR. Use them to understand your responsibilities and who to contact.",
+    "setupTitle": "Set up your internal systems",
+    "setupBody": "Follow each guide in order. Account creation for Malachite, Open Now, and WhatsApp happens outside this portal.",
+    "guideProgress": "Guide {current} of {total}",
+    "guideSteps": "Steps",
+    "policiesTitle": "Rules and regulations",
+    "policiesBody": "Read each rule book in order. After the last policy, accept all terms and conditions to continue.",
+    "policyProgress": "Policy {current} of {total}",
+    "acceptTitle": "Accept the group rules",
+    "acceptBody": "Confirm that you have read the employee handbook and the related workplace policies.",
+    "acceptListLabel": "Policies you are accepting",
+    "acceptAll": "I have read and accept all terms and conditions, rules, and regulations.",
+    "acknowledge": "I have read and acknowledge this policy",
+    "acknowledged": "Accepted",
+    "completeTitle": "You are ready to begin",
+    "completeBody": "Onboarding is complete. The employee portal will remain available as your permanent information and resource workspace.",
+    "enterPortal": "Enter the portal",
+    "cannotSkip": "Complete this step before continuing.",
+    "policyRequired": "Accept all terms and conditions before continuing."
+  },
+  "Admin": {
+    "eyebrow": "Administration",
+    "title": "Operations overview",
+    "description": "A protected workspace for HR, content, and system administrators. Permission checks will be enforced on the server in Phase 2.",
+    "employees": "Employees",
+    "onboarding": "Onboarding in progress",
+    "acknowledgements": "Pending acknowledgements",
+    "imports": "Last import",
+    "modules": "Admin modules",
+    "chartTitle": "Onboarding completion",
+    "placeholder": "This module shell is ready. Full functionality is scheduled for Phase 5."
+  }
+}
