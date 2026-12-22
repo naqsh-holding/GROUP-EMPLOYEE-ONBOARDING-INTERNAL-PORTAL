@@ -299,8 +299,72 @@ html[lang="ar"] {
   }
 }
 
-.complete-chat-pop {
-  animation: complete-chat-pop 520ms cubic-bezier(0.22, 1.15, 0.36, 1) both;
+.complete-chat-pop,
+.complete-chat-bubble-pop {
+  animation: complete-chat-pop 420ms cubic-bezier(0.22, 1.15, 0.36, 1) both;
+}
+
+.complete-chat-box {
+  overflow: hidden;
+  transition:
+    padding 920ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-radius 920ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.complete-chat-slot {
+  display: grid;
+  grid-template-rows: 0fr;
+  margin-top: 0;
+  opacity: 0;
+  transition:
+    grid-template-rows 920ms cubic-bezier(0.16, 1, 0.3, 1),
+    margin-top 920ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 480ms ease;
+}
+
+.complete-chat-slot.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.complete-chat-slot.is-open.is-spaced {
+  margin-top: 1rem;
+}
+
+.complete-chat-slot-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.complete-chat-slot-inner.is-revealed {
+  overflow: visible;
+  transition: height 560ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes complete-chat-typing {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.35;
+  }
+  30% {
+    transform: translateY(-3px);
+    opacity: 1;
+  }
+}
+
+.complete-chat-dot {
+  display: inline-block;
+  animation: complete-chat-typing 1s ease-in-out infinite;
+}
+
+.complete-chat-dot:nth-child(2) {
+  animation-delay: 140ms;
+}
+
+.complete-chat-dot:nth-child(3) {
+  animation-delay: 280ms;
 }
 
 .complete-enter-btn {
@@ -457,5 +521,19 @@ html[dir="rtl"] .reveal-progress {
 
   .company-logo-carousel-group[aria-hidden="true"] {
     display: none;
+  }
+
+  .complete-chat-box,
+  .complete-chat-slot,
+  .complete-chat-slot-inner.is-revealed {
+    transition: none;
+  }
+
+  .complete-chat-pop,
+  .complete-chat-bubble-pop,
+  .complete-chat-dot {
+    animation: none;
+    opacity: 1;
+    transform: none;
   }
 }

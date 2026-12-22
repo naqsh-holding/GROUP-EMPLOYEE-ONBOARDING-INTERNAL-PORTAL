@@ -602,8 +602,11 @@ export function OnboardingJourney({
                 {step === 6 ? (
                   <div className="flex w-full flex-col items-center">
                     <CompleteCelebration
+                      joined={t("completeJoined", { name })}
                       ask={t("completeAsk")}
                       reply={t("completeReply")}
+                      welcome={t("completeWelcome", { name })}
+                      typingLabel={t("completeTyping")}
                       isArabic={isArabic}
                       onReady={setPortalReady}
                     />

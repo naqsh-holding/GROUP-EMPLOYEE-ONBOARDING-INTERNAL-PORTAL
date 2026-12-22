@@ -173,8 +173,11 @@
     "acknowledged": "Accepted",
     "completeTitle": "You are ready to begin",
     "completeBody": "Onboarding is complete. The employee portal will remain available as your permanent information and resource workspace.",
+    "completeJoined": "{name} Joined the group",
     "completeAsk": "Is she in?",
     "completeReply": "Yes she is",
+    "completeWelcome": "Welcome to the family {name}",
+    "completeTyping": "Typing",
     "enterPortal": "Enter the portal",
     "cannotSkip": "Complete this step before continuing.",
     "policyRequired": "Accept all terms and conditions before continuing."

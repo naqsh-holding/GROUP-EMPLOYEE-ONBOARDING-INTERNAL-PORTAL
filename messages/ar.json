@@ -173,8 +173,11 @@
     "acknowledged": "تم القبول",
     "completeTitle": "أصبحت جاهزاً للبدء",
     "completeBody": "اكتملت التهيئة. ستبقى بوابة الموظف متاحة كمساحة دائمة للمعلومات والموارد.",
+    "completeJoined": "انضمت {name} إلى المجموعة",
     "completeAsk": "هل هي موجودة؟",
     "completeReply": "نعم، هي موجودة",
+    "completeWelcome": "أهلاً بك في العائلة {name}",
+    "completeTyping": "يكتب",
     "enterPortal": "دخول البوابة",
     "cannotSkip": "أكمل هذه الخطوة قبل المتابعة.",
     "policyRequired": "اقبل جميع الشروط والأحكام قبل المتابعة."
