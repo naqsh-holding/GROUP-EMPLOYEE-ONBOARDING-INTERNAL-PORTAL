@@ -9,13 +9,14 @@ import Image from "next/image";
 import { cn } from "cn";
 import { asset } from "@/lib/asset";
 
+const MEMBER_CARD_NAQSH = "/brand/team/member-card-naqsh.jpg";
+
 export type TeamStripMember = {
   nameEn: string;
   nameAr: string;
   titleEn: string;
   titleAr: string;
   email: string;
-  photo: string;
 };
 
 export function TeamDragStrip({
@@ -100,73 +101,36 @@ export function TeamDragStrip({
           const memberName = isArabic ? member.nameAr : member.nameEn;
           const memberTitle = isArabic ? member.titleAr : member.titleEn;
 
-          const darkAvatar =
-            member.photo.includes("male-avatar") ||
-            member.photo.includes("female-avatar");
-
           return (
             <a
               key={member.email}
               href={`mailto:${member.email}`}
-              className={cn(
-                "group relative block h-full w-[min(42vw,220px)] shrink-0 overflow-hidden border-e last:border-e-0",
-                darkAvatar
-                  ? "border-white/10 bg-black"
-                  : "border-black/10 bg-[#f3f3f3]",
-              )}
+              className="group relative flex h-full w-[min(42vw,220px)] shrink-0 flex-col overflow-hidden border-e border-white/10 bg-[#252628] last:border-e-0"
               onClick={(event) => {
                 if (moved.current) {
                   event.preventDefault();
                 }
               }}
             >
-              <Image
-                src={asset(member.photo)}
-                alt={memberName}
-                fill
-                sizes="220px"
-                className={cn(
-                  "object-cover transition-transform duration-500 group-hover:scale-[1.03]",
-                  darkAvatar
-                    ? "object-center"
-                    : "object-top grayscale contrast-110",
-                )}
-                draggable={false}
-              />
-              <div
-                className={cn(
-                  "pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b to-transparent",
-                  darkAvatar ? "from-black/80" : "from-[#f3f3f3]",
-                )}
-              />
-              <div
-                className={cn(
-                  "pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t to-transparent",
-                  darkAvatar ? "from-black" : "from-[#f3f3f3]",
-                )}
-              />
-              <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex flex-col items-center px-3 pt-5 text-center">
-                <p
-                  className={cn(
-                    "text-[11px] tracking-wide",
-                    darkAvatar
-                      ? "text-white/70 drop-shadow-[0_1px_8px_rgba(0,0,0,0.85)]"
-                      : "text-neutral-500 drop-shadow-[0_1px_8px_rgba(255,255,255,0.85)]",
-                  )}
-                >
+              <div className="relative z-10 flex flex-col items-center px-3 pt-5 text-center">
+                <p className="text-[11px] tracking-wide text-white/70">
                   {memberTitle}
                 </p>
-                <p
-                  className={cn(
-                    "mt-1 text-sm font-medium",
-                    darkAvatar
-                      ? "text-white drop-shadow-[0_1px_8px_rgba(0,0,0,0.85)]"
-                      : "text-neutral-800 drop-shadow-[0_1px_8px_rgba(255,255,255,0.85)]",
-                  )}
-                >
-                  {memberName}
-                </p>
+                <p className="mt-1 text-sm font-medium text-white">{memberName}</p>
               </div>
+              <span
+                aria-hidden
+                className="relative mt-4 min-h-0 flex-1 overflow-hidden"
+              >
+                <Image
+                  src={asset(MEMBER_CARD_NAQSH)}
+                  alt=""
+                  fill
+                  sizes="220px"
+                  className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.04] motion-reduce:transform-none motion-reduce:transition-none"
+                  draggable={false}
+                />
+              </span>
             </a>
           );
         })}

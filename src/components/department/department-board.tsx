@@ -19,6 +19,7 @@ import { asset } from "@/lib/asset";
 
 const MALE_AVATAR = "/brand/team/male-avatar.jpg";
 const FEMALE_AVATAR = "/brand/team/female-avatar.jpg";
+const MEMBER_CARD_NAQSH = "/brand/team/member-card-naqsh.jpg";
 
 export type MemberStatus = "onShift" | "remote" | "late" | "onLeave";
 export type TaskStatus =
@@ -351,46 +352,60 @@ export function DepartmentBoard({
               {copy.noPeople}
             </p>
           ) : (
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
               {visibleMembers.map((member) => (
                 <article
                   key={member.id}
-                  className="flex min-h-[15.5rem] flex-col rounded-[1.4rem] bg-[#141414] p-5"
+                  className="group flex min-h-[16.5rem] overflow-hidden rounded-[1.4rem] bg-[#252628]"
                 >
-                  <div className="flex items-start justify-between">
-                    <Portrait
-                      name={member.name}
-                      gender={member.gender}
-                      className="size-14"
+                  <span
+                    aria-hidden
+                    className="relative w-[4.6rem] shrink-0 overflow-hidden sm:w-[5.1rem]"
+                  >
+                    <Image
+                      src={asset(MEMBER_CARD_NAQSH)}
+                      alt=""
+                      fill
+                      sizes="82px"
+                      className="object-cover object-left transition-transform duration-500 group-hover:scale-[1.04] motion-reduce:transform-none motion-reduce:transition-none"
                     />
-                    <a
-                      href={`mailto:${member.email}`}
-                      className="grid size-8 place-items-center rounded-full text-white/35 transition-colors hover:bg-white/8 hover:text-white"
-                      aria-label={member.email}
-                    >
-                      <MoreHorizontal className="size-4" />
-                    </a>
-                  </div>
-                  <h3 className="mt-5 text-[17px] font-semibold tracking-tight text-white">
-                    {member.name}
-                  </h3>
-                  <p className="mt-1 text-sm text-white/45">{member.title}</p>
-                  <div className="mt-4 flex flex-wrap gap-1.5">
-                    <span className="rounded-full bg-white/6 px-2.5 py-1 text-[11px] text-white/55 ring-1 ring-white/8">
-                      {member.tag}
-                    </span>
-                    <span className="rounded-full bg-white/6 px-2.5 py-1 text-[11px] text-white/55 ring-1 ring-white/8">
-                      {member.location}
-                    </span>
-                  </div>
-                  <div className="mt-auto flex items-center gap-2 pt-5 text-sm text-white/80">
-                    <span
-                      className={cn(
-                        "size-2 rounded-full",
-                        memberStatusDot[member.status],
-                      )}
-                    />
-                    {memberStatusLabel[member.status]}
+                  </span>
+                  <div className="flex min-w-0 flex-1 flex-col p-4 sm:p-5">
+                    <div className="flex items-start justify-between">
+                      <Portrait
+                        name={member.name}
+                        gender={member.gender}
+                        className="size-12 sm:size-14"
+                      />
+                      <a
+                        href={`mailto:${member.email}`}
+                        className="grid size-8 place-items-center rounded-full text-white/35 transition-colors hover:bg-white/8 hover:text-white"
+                        aria-label={member.email}
+                      >
+                        <MoreHorizontal className="size-4" />
+                      </a>
+                    </div>
+                    <h3 className="mt-5 text-[17px] font-semibold tracking-tight text-white">
+                      {member.name}
+                    </h3>
+                    <p className="mt-1 text-sm text-white/45">{member.title}</p>
+                    <div className="mt-4 flex flex-wrap gap-1.5">
+                      <span className="rounded-full bg-white/6 px-2.5 py-1 text-[11px] text-white/55 ring-1 ring-white/8">
+                        {member.tag}
+                      </span>
+                      <span className="rounded-full bg-white/6 px-2.5 py-1 text-[11px] text-white/55 ring-1 ring-white/8">
+                        {member.location}
+                      </span>
+                    </div>
+                    <div className="mt-auto flex items-center gap-2 pt-5 text-sm text-white/80">
+                      <span
+                        className={cn(
+                          "size-2 rounded-full",
+                          memberStatusDot[member.status],
+                        )}
+                      />
+                      {memberStatusLabel[member.status]}
+                    </div>
                   </div>
                 </article>
               ))}

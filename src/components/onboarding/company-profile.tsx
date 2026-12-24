@@ -13,7 +13,6 @@ type TeamMember = {
   titleEn: string;
   titleAr: string;
   email: string;
-  photo?: string;
 };
 
 type CompanyProfileProps = {
@@ -34,19 +33,6 @@ type CompanyProfileProps = {
   title: string;
   body: string;
 };
-
-const FEMALE_TEAM_AVATAR = "/brand/team/female-avatar.jpg";
-const MALE_TEAM_AVATAR = "/brand/team/male-avatar.jpg";
-const MALE_TEAM_NAMES = new Set([
-  "Faisal Al-Mutairi",
-  "Majed Al-Harbi",
-  "Rami Al-Dosari",
-  "Yousef Al-Harbi",
-  "Sami Al-Dosari",
-  "Turki Al-Ghamdi",
-  "Abdullah Al-Anzi",
-  "Omar Al-Subaie",
-]);
 
 function ExternalLink({
   href,
@@ -142,19 +128,6 @@ export function CompanyProfile({
 
   const linkClass =
     "inline-flex items-center gap-2 rounded-full border border-white/15 px-3.5 py-2 text-sm text-white transition-colors hover:bg-white/10";
-
-  const teamWithPhotos = team.map((member) => {
-    if (member.photo) {
-      return { ...member, photo: member.photo };
-    }
-
-    return {
-      ...member,
-      photo: MALE_TEAM_NAMES.has(member.nameEn)
-        ? MALE_TEAM_AVATAR
-        : FEMALE_TEAM_AVATAR,
-    };
-  });
 
   return (
     <div
@@ -268,7 +241,7 @@ export function CompanyProfile({
               compact ? "translate-y-0 delay-200" : "translate-y-8",
             )}
           >
-            <TeamDragStrip isArabic={isArabic} team={teamWithPhotos} />
+            <TeamDragStrip isArabic={isArabic} team={team} />
           </div>
         </div>
       </div>
