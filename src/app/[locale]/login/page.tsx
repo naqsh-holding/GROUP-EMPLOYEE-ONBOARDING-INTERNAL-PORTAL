@@ -18,16 +18,26 @@ export default async function LoginPage({
   const prototype = await getTranslations("Prototype");
 
   return (
-    <div className="relative flex min-h-svh flex-col overflow-hidden">
-      <Image
-        src={asset("/brand/login-bg-naqsh.jpg")}
-        alt=""
-        fill
-        priority
-        sizes="100vw"
-        className="object-cover object-[center_60%]"
-      />
-      <div className="absolute inset-0 bg-black/20" aria-hidden />
+    <div className="relative flex min-h-svh flex-col bg-black">
+      <div aria-hidden className="pointer-events-none fixed inset-0 overflow-hidden bg-black">
+        <Image
+          src={asset("/brand/login-bg-calligraphy.png")}
+          alt=""
+          fill
+          preload
+          unoptimized
+          sizes="100vw"
+          className="object-cover object-center md:hidden"
+        />
+        <Image
+          src={asset("/brand/login-bg-calligraphy.png")}
+          alt=""
+          width={703}
+          height={1024}
+          unoptimized
+          className="absolute top-1/2 left-1/2 hidden h-[100dvw] w-[100dvh] max-w-none -translate-x-1/2 -translate-y-1/2 rotate-90 object-cover md:block"
+        />
+      </div>
 
       <div className="relative z-10">
         <PrototypeBanner />

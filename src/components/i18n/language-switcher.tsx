@@ -47,8 +47,8 @@ export function LanguageSwitcher({
           "rounded-full px-2.5 shadow-none",
           isMedia &&
             (locale === "en"
-              ? "bg-neutral-950 text-white hover:bg-neutral-900 hover:text-white"
-              : "bg-transparent text-neutral-950 hover:bg-black/10 hover:text-neutral-950"),
+              ? "bg-white text-black hover:bg-white/90 hover:text-black"
+              : "bg-transparent text-white/80 hover:bg-white/10 hover:text-white"),
         )}
         onClick={() => switchTo("en")}
       >
@@ -62,8 +62,8 @@ export function LanguageSwitcher({
           "rounded-full px-2.5 shadow-none",
           isMedia &&
             (locale === "ar"
-              ? "bg-neutral-950 text-white hover:bg-neutral-900 hover:text-white"
-              : "bg-transparent text-neutral-950 hover:bg-black/10 hover:text-neutral-950"),
+              ? "bg-white text-black hover:bg-white/90 hover:text-black"
+              : "bg-transparent text-white/80 hover:bg-white/10 hover:text-white"),
         )}
         onClick={() => switchTo("ar")}
       >
